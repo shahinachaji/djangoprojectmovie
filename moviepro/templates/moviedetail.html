@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}   #style using crispy
+
+ {% block content1 %}
+                {% endblock %}
+{% block content %}
+
+<div class="container w-50 text-center mx-auto py-5 mt-5 border border 3 border success">
+<h2 class="text-center mt-2 mb-3" >Movie Details</h2>
+
+    <div class="card mb-3 mx-auto" style="max-width: 540px;">
+  <div class="row g-0">
+    <div class="col-6">
+      <img src="{{data.image.url}}"  height="240px" width="270px">
+    </div>
+    <div class="col-6">
+      <div class="card-body">
+        <h5 class="card-title">Title: {{data.title}}</h5>
+        <p class="card-text">Description:{{data.description}}</br>
+        Year:{{data.year}}</br>
+        Language:{{data.language}}</br>
+        Director:{{data.director}}</br>
+              {{data.id}}
+        </p>
+                  <a class="btn btn-warning" href="{% url 'editmovie' data.id  %}">UPDATE</a>          <a class="btn btn-warning" href="{% url 'deletemovie' data.id %}">DELETE</a>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{% endblock %}

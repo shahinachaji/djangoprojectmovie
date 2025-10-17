@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}   #style using crispy
+
+ {% block content1 %}
+                {% endblock %}
+{% block content %}
+
+<div class="container w-50 text-center mx-auto py-5 mt-5 border border 3 border success">
+<h2 class="text-center mt-2 mb-3" >Edit Movie Details</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+         {{form|crispy}}
+
+
+<div class="mb-3">
+    <input type="submit" value="SAVE" class="btn btn-warning">
+</div>
+</form>
+    </div>
+
+    {% endblock %}
